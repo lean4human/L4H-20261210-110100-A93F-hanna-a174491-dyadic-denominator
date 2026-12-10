@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110100-A93F-hanna-a174491-dyadic-denominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the ring of formal power series $\\mathbb{Q}[[x]]$, consider the defining equation\n$$\nF(x)=\\exp\\!\\left(\\sum_{m\\ge 1}\\frac{x^m}{m\\,2^{m^2}}\\right).\n$$\nWrite $c_n=[x^n]F(x)$. For a rational number $c$, let $\\operatorname{den}(c)$ denote its positive denominator in lowest terms, and for a positive integer $n$ let $v_2(n)$ be the exponent of the highest power of $2$ dividing $n$.\n\nProve that the defining equation has a solution and that every solution has $c_0=1$, $\\operatorname{den}(c_0)=1$ and, for every integer $n\\ge 1$,\n$$\n\\operatorname{den}(c_n)=2^{n^2+v_2(n)}.\n$$\nEquivalently, the conjectured denominator at every positive index is $2^{n^2}$ times the highest power of $2$ dividing $n$ (OEIS A006519).",
+          "title": "Hanna’s quadratic-exponent dyadic denominator conjecture (OEIS A174491)",
+          "value": "The formula determines the reduced denominator of every coefficient exactly, establishing both the absence of odd prime factors and the complete exponent of two."
+        },
+        "zh": {
+          "statement": "在有理数形式幂级数环 $\\mathbb{Q}[[x]]$ 中，考虑定义方程\n$$\nF(x)=\\exp\\!\\left(\\sum_{m\\ge 1}\\frac{x^m}{m\\,2^{m^2}}\\right).\n$$\n记 $c_n=[x^n]F(x)$。对有理数 $c$，记 $\\operatorname{den}(c)$ 为其最简分数形式的正分母。对正整数 $n$，记 $v_2(n)$ 为整除 $n$ 的最大 $2$ 的幂的指数。\n\n证明该定义方程有解，且每个解均满足 $c_0=1$、$\\operatorname{den}(c_0)=1$，并且对每个整数 $n\\ge 1$，\n$$\n\\operatorname{den}(c_n)=2^{n^2+v_2(n)}.\n$$\n等价地，猜想断言每个正下标的分母等于 $2^{n^2}$ 乘以整除 $n$ 的最大 $2$ 的幂（OEIS A006519）。",
+          "title": "Hanna 的平方指数二幂分母猜想（OEIS A174491）",
+          "value": "该公式精确确定每个系数的最简分母，同时证明分母没有奇素因子并给出二的完整指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A174491, revision 7 (as recorded in the fixed source dossier), FORMULA (%F), “a(n) = 2^(n^2)*A006519(n) where A006519(n) = highest power of 2 dividing n [conjecture].” The entry title (%N), OFFSET and EXAMPLE identify the series and its index-zero value. AUTHOR: March 25, 2010.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna formulated the conjecture in OEIS A174491, whose entry is dated March 25, 2010. The paired A174490 entry repeats it. Su’s independent Theorem 3.2 gives the broader denominator formula, including this case. TrureTuring gives a formal proof in D5.S1.Recurrence.Algebraic.HannaQuadraticExponentialDyadicDenominator.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "1d607034d16a55fff66b102c7042bf05b829ba98",
+        "sha256": "511d4952aa2389b89d407806e43dc3f3ee525096c857cc5fe6ce583af4251f6b"
+      },
+      "state": "preparing",
+      "target_digest": "99eb4ec0561c9334ef55234fc134dd258f8fffed6e6152a172d6c7748380c368"
+    }
+  }
 }
