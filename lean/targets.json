@@ -28,11 +28,11 @@
         "authors": [
           "Paul D. Hanna"
         ],
-        "locator": "OEIS A174491, revision 7 (as recorded in the fixed source dossier), FORMULA (%F), “a(n) = 2^(n^2)*A006519(n) where A006519(n) = highest power of 2 dividing n [conjecture].” The entry title (%N), OFFSET and EXAMPLE identify the series and its index-zero value. AUTHOR: March 25, 2010.",
+        "locator": "FORMULA, in the conjectural identity with the highest power of two dividing the positive index. NAME, OFFSET and EXAMPLE identify the normalized series and its degree-zero entry.",
         "path": "README.md",
-        "prior_credit": "Paul D. Hanna formulated the conjecture in OEIS A174491, whose entry is dated March 25, 2010. The paired A174490 entry repeats it. Su’s independent Theorem 3.2 gives the broader denominator formula, including this case. TrureTuring gives a formal proof in D5.S1.Recurrence.Algebraic.HannaQuadraticExponentialDyadicDenominator.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
-        "revision": "1d607034d16a55fff66b102c7042bf05b829ba98",
-        "sha256": "511d4952aa2389b89d407806e43dc3f3ee525096c857cc5fe6ce583af4251f6b"
+        "prior_credit": "Paul D. Hanna recorded the conjecture in OEIS A174491. Its companion entry A174490 repeats it. Theorem 3.2 by Lien-Hung Su gives the full denominator formula after both parameters are set to two. The cited Trureturing theorem formalizes the result.",
+        "revision": "58f42c744fcbb6fc27f27fadb2fd97304007816a",
+        "sha256": "a2332e52ccdf41aec1ea45979ad97e73519cb197c7b5b5da268a3f9c4002114d"
       },
       "state": "preparing",
       "target_digest": "99eb4ec0561c9334ef55234fc134dd258f8fffed6e6152a172d6c7748380c368"
