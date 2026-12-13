@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 时 if 的第一分支给出零。m=1 时幂次为一，系数为 1/2。m=2 时指数为四，内层系数为 1/32。",
+      "clause": "logarithm-input",
+      "conclusion": "定义恰好得到两种语言题面中的求和式。每项的分母为 m 与二的 m 平方次幂的乘积，零次项按定义补零。",
+      "definitions": "m 为正时，先将 m 和底数二解释为有理数，再对 m 乘二的 m 平方次幂取倒数，作为 x 的 m 次幂系数。",
+      "dependencies": "这一条依赖 PowerSeries.mk 的逐次系数语义，以及有理数中的自然数强制转换、乘法、除法和自然数幂。",
+      "hypotheses": "在正次分支，m 在有理数域中非零，二的任何自然数次幂也非零。常数项零保证可对内层级数作形式指数代入。",
+      "nonvacuity": "系数函数显式指定了每个次数，PowerSeries.mk 据此产生一个确定的有理数形式级数，所有正次分母都可取倒数。",
+      "quantifiers": "PowerSeries.mk 的输入函数为每个自然数 m 给出一个系数。自然数在零与正数之间恰好分成两种情况，覆盖幂级数的所有次数。",
+      "scope_and_credit": "Hanna 的 A174491 NAME 与 EXAMPLE 给出内层权重。Su 式 (1) 的权重 q^{−(j^r)} 在 q=r=2 时给出相同的二幂倒数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "内层从一次项起。外层次数零的项常数为一，其余各项对常数都贡献零。外层一次项给出 F 的一次系数 1/2。",
+      "clause": "defining-equation",
+      "conclusion": "谓词要求 F 等于该形式代入所给的级数，因此每个解都有同一列普通系数，不需要对变量取实数值。",
+      "definitions": "PowerSeries.exp ℚ 是系数为阶乘倒数的形式指数。把外层级数的变量代入 logarithmInput 正是两种题面定义的 F。",
+      "dependencies": "形式复合依赖 PowerSeries.exp、PowerSeries.subst 以及内层级数的零常数项；有理系数保证指数级数存在。",
+      "hypotheses": "内层级数常数项为零，所以给定次数的系数只涉及有限多个指数项。系数域为 ℚ，保证所有阶乘都能取倒数。",
+      "nonvacuity": "选形式代入的结果作为 F 时，等式两端字面相同。当两个 F 都满足谓词时，它们分别等于同一个代入结果。",
+      "quantifiers": "IsSourceSeries 将同一个等式施于任意 F : PowerSeries ℚ。目标对 F 的存在和全称量化均使用这一谓词。",
+      "scope_and_credit": "A174491 的 NAME 和 EXAMPLE 指定原级数。Su 的 G 在 q=r=2 时是同一个级数。Trureturing 固定证明第 73 至 75 行使用相同的定义方程。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "见证使用零常数项的内层级数，因而一次定义所有次数的系数。该见证的零次系数取外层常数一，一次系数为 1/2。",
+      "clause": "existence",
+      "conclusion": "给出指定级数作为见证，定义等式随自反性成立。正下标的算术结论以该见证为一个实际适用对象。",
+      "definitions": "见证取 (PowerSeries.exp ℚ).subst HannaA174491.logarithmInput。该表达式与 IsSourceSeries 等式的右端一致。",
+      "dependencies": "存在性只用形式幂级数复合及等式自反性，随后各个分母的数论证明可以从这个已存在的级数开始。",
+      "hypotheses": "存在项没有外加前提。内层以零常数项定义，代入的每个系数都能在 ℚ 中用有限和来解释。",
+      "nonvacuity": "同一个明确构造的 F 使每个形如 IsSourceSeries F 蕴含系数结论的全称句有可代入的实例。",
+      "quantifiers": "顶层合取的第一项为存在 F，范围是全部有理数形式幂级数。后续合取再考察任何满足相同谓词的 F。",
+      "scope_and_credit": "OEIS NAME 已把系数定义为特定级数的系数。存在项把这一定义展开为形式见证，亦见 Trureturing 固定证明第 422 至 423 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 在正下标公式之外。由形式代入直接求出零次系数，无须对零应用正整数的二进赋值解释。",
+      "clause": "constant-coefficient",
+      "conclusion": "常数项只由外层指数的零次项贡献，故 PowerSeries.coeff 0 F 等于有理数一，与两种语言的 c₀ 等式相同。",
+      "definitions": "PowerSeries.coeff 0 F 是普通常数项 c₀。形式指数在零次的外层项是有理数一。",
+      "dependencies": "形式级数相乘时，积的常数项等于两个因子的常数项之积。用此事实可逐项判断指数代入对常数项的贡献。",
+      "hypotheses": "使用定义方程代入 F，并使用 logarithmInput 的零次项为零。常数幂项以外的每一项都含有内层级数的正次幂。",
+      "nonvacuity": "构造出的形式指数本身满足定义方程，其常数项一也由固定 OEIS EXAMPLE 的展开首项显示。",
+      "quantifiers": "对每个满足 IsSourceSeries F 的有理数形式幂级数 F，单独检查系数下标零。这一等式直接位于全称蕴含的结论中。",
+      "scope_and_credit": "A174491 EXAMPLE 的首项为一。Su 定理 3.2 在任意允许的 q、r 下明确给出 b_{q,r}(0)=1，适用于 q=r=2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零次分母从 c₀ 的值和既约约定推出。该推导在 n=0 单独成立，正下标公式从 n=1 开始。",
+      "clause": "constant-denominator",
+      "conclusion": "零次系数的正分母为自然数一，与英文 den(c₀)=1 和中文相同位置的陈述相符。",
+      "definitions": "Rat.den 返回有理数在既约形式中的正分母。零次系数是整数一，其最简分数形式为 1/1。",
+      "dependencies": "只需常数项等式与 Rat.den 对有理数一的归一化性质，零次分母无需用到素数分解或赋值。",
+      "hypotheses": "先由定义方程与内层级数的零常数项得到 c₀=1，再在有理数等式两边应用取正分母的函数。",
+      "nonvacuity": "指数级数见证的常数项为一，既约形式 1/1 提供了这一分母等式的实际零次实例。",
+      "quantifiers": "同一个全称条件下，对每个满足定义方程的 F 检查零次系数的正分母。该条件与零次系数等式并列。",
+      "scope_and_credit": "A174491 的数据首项为一。Su 定理 3.2 直接陈述零次系数为一，分母一由约分定义推出。Trureturing 第 429 至 432 行写出该推论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时分母为二，符合系数 1/2。n=2 时指数是四加一，符合系数 5/32。n=0 已由两个零次条件单独覆盖。",
+      "clause": "positive-denominators",
+      "conclusion": "二的 n 平方次幂乘二的赋值次幂等于二的指数和次幂。完整分母恒等式同时确定二的精确次数和每个奇素数的零次数。",
+      "definitions": "coeff n F 是 cₙ，Rat.den 取最简正分母。padicValNat 2 n 是二进赋值，故 A006519(n)=2 的该赋值次幂。",
+      "dependencies": "Su 的书面证明用局部 Euler 乘积排除奇素分母，用单个 n 循环的最低赋值算出二的指数，n=1 直接计算。由素因数分解得到完整分母。",
+      "hypotheses": "F 满足形式指数定义，n 为正。Su 式 (1) 的负权重级数取整数参数 q=r=2，满足定理 3.2 对两个参数的下界。",
+      "nonvacuity": "形式指数见证适用于每个正下标。每个 cₙ 本身为正，因为内层 xⁿ 项系数为正，外层各项对此次数的贡献非负。",
+      "quantifiers": "任取满足定义方程的 F 和满足 1≤n 的自然数 n。题面所说满足 n≥1 的整数恰与 Lean 的这部分自然数一一对应。",
+      "scope_and_credit": "正下标等式出自 Hanna 的 A174491 FORMULA，A174490 转录同式。Su 的定理 3.2 式 (10) 是后来书面解答，Trureturing 第 434 至 441 行是已有形式化。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "156588d0174987acccff95824bc833c4134fe0e5ab84344b8218b0853799f391",
+  "repository": "lean4human/L4H-20261210-110100-A93F-hanna-a174491-dyadic-denominator",
+  "reviewer_operation": "site-review-nFkwUQeSP9txuFglM7LkV5JIJ3W43Jx8qahSZsT8TrU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "orig.html 第 157、169、172 至 175、190 和 193 行分别给出 A174491 的 NAME、FORMULA、EXAMPLE、OFFSET 和 Hanna 的 2010 年署名。FORMULA 中的乘积以 A006519 的正下标定义解释，零次由 EXAMPLE 的常数一和 OFFSET 的起始下标零确认。OEIS A174490 的官方修订历史在第 1 版记录同一 FORMULA 并列出第 7 版，其后直到现行版保持该式。管理详情中的 A174490 可据此确认为同一猜想的旁证。Zenodo 23940708 的 v1 元数据确认 Lien-Hung Su、2026 年 11 月 4 日及 PDF 校验值 c18a0b72cfa1f739d4c851ddc98e1496，固定 PDF 相符，整份版面文字提取与固定 TXT 逐字节相符。式 (1) 定义负权重级数，§3 定理 3.2 第 4 页式 (10) 特化 q=r=2 后覆盖每个正下标，并单独断言 b₂,₂(0)=1，故零次分母也为一。固定 Trureturing 提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的第 68 至 84 行给出级数和命题，第 422 至 441 行给出存在、零次两项及最终定理。管理详情的中英文题面和 Lean 源与冻结文件相符。指定 KaTeX 0.19.1 严格渲染通过 39 处公式，其中 4 处为行间公式，两种语言的行间公式逐式相同。",
+  "source_digest": "a2332e52ccdf41aec1ea45979ad97e73519cb197c7b5b5da268a3f9c4002114d",
+  "target_id": "proposition"
+}
