@@ -24,6 +24,30 @@
           "value": "该公式精确确定每个系数的最简分母，同时证明分母没有奇素因子并给出二的完整指数。"
         }
       },
+      "review": {
+        "boundary_cases": "零次系数由形式指数的常数项一给出，最简分母随之为一。正下标从一开始，此时系数是 1/2，二进赋值为零。二次系数 5/32 检查了赋值非零的情形。",
+        "correspondence": {
+          "conclusion": "定义方程存在解，每个解的零次系数及其最简分母均为一，每个正下标的最简分母是二的 n 平方加二进赋值次幂。",
+          "correspondence": "README 第 5 至 15 行和第 41 至 51 行给出同一形式指数、系数约定和三个结论。Lean 第 3 至 8 行写出内层系数及代入，第 11 至 16 行写出存在、任意解及两个下标范围。",
+          "definitions": "PowerSeries ℚ 表示有理数形式幂级数。PowerSeries.coeff n 取普通系数，Rat.den 取既约正分母。对正自然数 n，padicValNat 2 n 是二的最高整除幂的指数。",
+          "hypotheses": "形式指数的内层系列由 m ≥ 1 的各项唯一指定，零次项为零。各系数结论以 F 满足定义方程为前提，正下标分母再要求 1 ≤ n。",
+          "reviewer": "site-review-nFkwUQeSP9txuFglM7LkV5JIJ3W43Jx8qahSZsT8TrU",
+          "scope": "以 Hanna 当年记载的猜想为原题。Su 的 §3 定理 3.2 第 4 页对整数 q、r 均至少二的负权重级数成立，本题只取 q=r=2。A174490 是并行记载，Trureturing 是已有形式化。",
+          "source_statement": "固定 orig.html 的 A174491 FORMULA（%F）断言分母等于二的 n 平方次幂乘 A006519 的第 n 项。NAME（%N）指定取分母的形式指数级数，OFFSET（%O）与 EXAMPLE（%e）定位零次和起始项。"
+        },
+        "dependencies": "静态核对 Mathlib 的形式幂级数、代入、系数、Rat.den 与 padicValNat 的用法。目标只导入 Mathlib，书面证明和已有 Lean 解答作为外部证据。审核使用固定文件及 KaTeX 渲染。",
+        "domains": "系数域是 ℚ，下标是自然数。题面量化满足 n≥1 的整数，与 Lean 的正自然数一一对应，分母和指数均为自然数。",
+        "evidence": {
+          "audit_sha256": "5839e6893cf11a6fc5fa2dbe06bd3e13eae6c469437b78cbeb8e661333f800cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "156588d0174987acccff95824bc833c4134fe0e5ab84344b8218b0853799f391"
+        },
+        "nonvacuity": "以 (PowerSeries.exp ℚ).subst HannaA174491.logarithmInput 为见证，定义方程由自反性满足。幂级数两端相等也给出解的唯一性，所有系数结论因而适用于实际存在的级数。",
+        "preparer": "site-publication-58f42c744fcbb6fc27f27fadb2fd97304007816a",
+        "reviewer": "site-review-nFkwUQeSP9txuFglM7LkV5JIJ3W43Jx8qahSZsT8TrU",
+        "source_sha256": "a2332e52ccdf41aec1ea45979ad97e73519cb197c7b5b5da268a3f9c4002114d",
+        "target_digest": "99eb4ec0561c9334ef55234fc134dd258f8fffed6e6152a172d6c7748380c368"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "58f42c744fcbb6fc27f27fadb2fd97304007816a",
         "sha256": "a2332e52ccdf41aec1ea45979ad97e73519cb197c7b5b5da268a3f9c4002114d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99eb4ec0561c9334ef55234fc134dd258f8fffed6e6152a172d6c7748380c368"
     }
   }
